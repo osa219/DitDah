@@ -1,6 +1,6 @@
 [package]
 name = "ditdah"
-version = "0.1.0"
+version = "0.2.0"
 description = "DitDah — Morse Studio & Adaptive Ear Academy"
 authors = ["DitDah"]
 edition = "2021"

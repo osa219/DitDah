@@ -2,6 +2,13 @@
 
 All notable changes to DitDah are documented in this file.
 
+## [0.2.0] - 2026-12-08
+
+### Added
+- **The Daily Wire (`src/core/curriculum/dailyWire.ts`, `src/components/modes/daily-wire/`):** Curated 30-dispatch stream across `curiosity`, `telegram`, `quote`, `riddle`, and `relay` categories, deterministic daily featured wire selection, unlocked-character filtering with adaptive starter dispatches, and Wordsworth word-gap playback controls.
+- **Audio-First Masked Transcript (`src/components/shared/MaskedTranscript.tsx`):** Reusable spoiler-masked (`█`) word-by-word listening interface with exact/near-miss letter feedback, Replay Word, Peek Letter, Reveal Word, Reveal All, and post-decode notes.
+- **Persistence (`src/store/`):** Persisted `daily-wire` module state, `dailyWireUnlockedOnly` filter preference, and backward-compatible `completedWireIds` tracking.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
