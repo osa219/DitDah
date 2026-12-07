@@ -179,7 +179,15 @@ DitDah/
 
 ---
 
-## 6. Foundation Implementation Sequence
+## 6. Foundation Implementation Sequence & Environment Invariants
+
+### Host Storage Policy (`S:` Volume Invariant)
+On the primary Windows development machine (see `S:\SETUP.md`), **all development toolchains, global CLI tools, and package caches MUST reside on `S:`, never `C:`**:
+- **Rust / Cargo:** `CARGO_HOME = S:\.cargo`, `RUSTUP_HOME = S:\.rustup` (`S:\.cargo\bin` on `PATH`).
+- **Node / Package Managers:** `pnpm` store on `S:\.pnpm-store`, `PNPM_HOME = S:\.pnpm`, `BUN_INSTALL = S:\.bun`, `UV_CACHE_DIR = S:\.cache\uv`, and `npm` prefix/cache under `S:\Users\osama\AppData\...`.
+- **No Unsolicited Global Installs:** Install project CLIs (such as `@tauri-apps/cli`, `vitest`, `typescript`) strictly as workspace `devDependencies` via `pnpm add -D` rather than global system installs, and never install toolchains onto `C:`.
+
+### Implementation Steps
 
 1. **Scaffold Dual-Target Workspace:** Initialize Vite + React 19 + TypeScript + Tailwind + Vitest alongside Tauri v2 (`src-tauri`), verifying both `npm run dev` (browser) and `tauri dev` (desktop) run from the same core via `src/platform/`.
 2. **Build & Unit-Test `src/core/`:** Implement deterministic `timing.ts`, `dictionary.ts` (including unlocked-letter English word bitmask filtering), `codec.ts`, `keyer.ts` (Adaptive & Strict straight key + Iambic A/B), `SidetoneEngine.ts`, `SequenceScheduler.ts`, and `adaptiveEngine.ts`.
