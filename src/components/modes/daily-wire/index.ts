@@ -1,0 +1,1 @@
+export { DailyWireView } from './DailyWireView';

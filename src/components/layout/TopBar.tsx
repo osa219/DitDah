@@ -22,6 +22,7 @@ interface NavTab {
 const NAV_TABS: readonly NavTab[] = [
   { id: 'desk-key', label: 'Desk Key', subtitle: 'Keyer & Scope' },
   { id: 'ear-academy', label: 'Ear Academy', subtitle: 'Adaptive Drills' },
+  { id: 'daily-wire', label: 'Daily Wire', subtitle: 'Masked Stream' },
   { id: 'signal-sandbox', label: 'Signal Sandbox', subtitle: 'Composer & WAV' },
 ];
 

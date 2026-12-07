@@ -3,6 +3,7 @@ import { instrumentRuntime } from './audio/runtime';
 import { AcademyView } from './components/academy';
 import { DeskKeyView } from './components/keyer';
 import { ConsoleShell } from './components/layout';
+import { DailyWireView } from './components/modes/daily-wire';
 import { SandboxView } from './components/sandbox';
 import { useProgressStore, useSettingsStore } from './store';
 
@@ -42,6 +43,7 @@ export function App() {
     <ConsoleShell>
       {activeModule === 'desk-key' && <DeskKeyView />}
       {activeModule === 'ear-academy' && <AcademyView />}
+      {activeModule === 'daily-wire' && <DailyWireView />}
       {activeModule === 'signal-sandbox' && <SandboxView />}
     </ConsoleShell>
   );
