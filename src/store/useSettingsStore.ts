@@ -4,12 +4,17 @@ import type { KeyerMode } from '../core/morse';
 import { getPlatformAdapter } from '../platform';
 
 export type ThemeId = 'vintage-console' | 'minimalist-focus';
-export type ActiveModule = 'desk-key' | 'ear-academy' | 'signal-sandbox';
+export type ActiveModule = 'desk-key' | 'ear-academy' | 'daily-wire' | 'signal-sandbox';
 
 export const SETTINGS_STORAGE_KEY = 'ditdah.settings.v1';
 
 const VALID_THEMES = new Set<ThemeId>(['vintage-console', 'minimalist-focus']);
-const VALID_MODULES = new Set<ActiveModule>(['desk-key', 'ear-academy', 'signal-sandbox']);
+const VALID_MODULES = new Set<ActiveModule>([
+  'desk-key',
+  'ear-academy',
+  'daily-wire',
+  'signal-sandbox',
+]);
 const VALID_TIMBRES = new Set<AudioTimbre>(['sine', 'warm-triangle', 'soft-square']);
 const VALID_KEYER_MODES = new Set<KeyerMode>([
   'straight-adaptive',
@@ -34,6 +39,7 @@ export interface SettingsData {
   dahKeyCode: string;
   showHintsOnNewChar: boolean;
   sandboxText: string;
+  dailyWireUnlockedOnly: boolean;
 }
 
 export type SettingsPatch = Partial<SettingsData>;
@@ -65,6 +71,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   dahKeyCode: 'BracketRight',
   showHintsOnNewChar: true,
   sandboxText: 'CQ CQ DE DITDAH',
+  dailyWireUnlockedOnly: false,
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -137,6 +144,10 @@ function sanitizeSettings(raw: Partial<SettingsData> | null | undefined): Settin
         : DEFAULT_SETTINGS.showHintsOnNewChar,
     sandboxText:
       typeof input.sandboxText === 'string' ? input.sandboxText : DEFAULT_SETTINGS.sandboxText,
+    dailyWireUnlockedOnly:
+      typeof input.dailyWireUnlockedOnly === 'boolean'
+        ? input.dailyWireUnlockedOnly
+        : DEFAULT_SETTINGS.dailyWireUnlockedOnly,
   };
 }
 
@@ -157,6 +168,7 @@ function extractSettingsData(state: SettingsState): SettingsData {
     dahKeyCode: state.dahKeyCode,
     showHintsOnNewChar: state.showHintsOnNewChar,
     sandboxText: state.sandboxText,
+    dailyWireUnlockedOnly: state.dailyWireUnlockedOnly,
   };
 }
 

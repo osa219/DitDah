@@ -66,4 +66,29 @@ describe('Zustand stores & persistence', () => {
     expect(useSettingsStore.getState().timbre).toBe('warm-triangle');
     expect(useProgressStore.getState().curriculum.unlockedChars).toEqual(['K', 'M', 'U']);
   });
+
+  it('persists Daily Wire module preferences and completed dispatch IDs', async () => {
+    useSettingsStore.getState().updateSettings({
+      activeModule: 'daily-wire',
+      dailyWireUnlockedOnly: true,
+    });
+    useProgressStore.getState().markWireCompleted('wire-curiosity-1');
+    useProgressStore.getState().markWireCompleted('wire-curiosity-1');
+
+    expect(useSettingsStore.getState().activeModule).toBe('daily-wire');
+    expect(useSettingsStore.getState().dailyWireUnlockedOnly).toBe(true);
+    expect(useProgressStore.getState().completedWireIds).toEqual(['wire-curiosity-1']);
+
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    const json = await useProgressStore.getState().exportProfileJson();
+
+    useSettingsStore.getState().resetDefaults();
+    useProgressStore.getState().resetProgress();
+    expect(useProgressStore.getState().completedWireIds).toEqual([]);
+
+    await useProgressStore.getState().importProfileJson(json);
+    expect(useSettingsStore.getState().activeModule).toBe('daily-wire');
+    expect(useSettingsStore.getState().dailyWireUnlockedOnly).toBe(true);
+    expect(useProgressStore.getState().completedWireIds).toEqual(['wire-curiosity-1']);
+  });
 });
