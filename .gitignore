@@ -1,0 +1,20 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Python virtual environments
+.venv/
+
+# Tauri / Rust build artifacts
+src-tauri/target/
+
+# Local environment & editor overrides
+*.local
+.env
+.env.*
+!.env.example
+
+# OS metadata
+.DS_Store
+Thumbs.db
